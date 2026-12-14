@@ -1,66 +1,119 @@
-[← Learning journal](../README.md)
+[← Back to the journal](../README.md)
 
 # Nmap Live Host Discovery
 
-[TryHackMe room](https://tryhackme.com/room/nmap01) · December 2026 · Nmap on Linux
+## 1. Objective
 
-In my first local check, I counted every address marked `up` as another computer. Then I compared that list with the output of `ip addr`, which shows the addresses of the machine's network interfaces. **One of the addresses was my own.**
+I compared several ways to identify active devices (hosts) on a network.
 
-After that, I started comparing individual addresses instead of just reading the total at the bottom.
+### Topics covered
 
-## What I tried
+- Network communication and subnets
+- ARP, ICMP, TCP and UDP
+- Using Nmap in the Linux terminal
+- Looking up hostnames with DNS
 
-I used Nmap in the TryHackMe AttackBox, a Linux machine I accessed through my browser. My goal was to find out which devices responded. Whether a particular service was available was a separate question.
+Nmap (Network Mapper) is an open-source tool for exploring networks and assessing their security. Host discovery checks which devices respond. A port scan can then check which ports on a device are open.
 
-I compared the results of ICMP Echo (ping), TCP and UDP checks over the same address range. Some addresses appeared repeatedly. One showed up in just one check. A computer on the lab diagram was missing from all three sets of results.
+## 2. Network fundamentals
 
-## Three things I learned to keep separate
+### The OSI and TCP/IP models
 
-| What I saw | What it told me |
-| --- | --- |
-| An IP address in a list | The address was in the range I selected. It could be unused. |
-| A name from reverse DNS | A DNS server had a name for the address. That record could outlast the device's connection. |
-| `Host is up` during discovery | Nmap had evidence of activity at that address. I still needed to check whose address it was. |
+The OSI and TCP/IP models group network functions into layers. ARP works on the local link, ICMP at the internet layer, and TCP and UDP at the transport layer.
 
-I had expected a reverse DNS lookup to help me find the missing computer. The important detail was **who answered**. A DNS server can answer a question about a computer even when that computer is switched off.
+![The OSI application, presentation and session layers map to the TCP/IP application layer. The transport layers correspond. The OSI network layer maps to the internet layer, and the data link and physical layers map to the network access layer.](./images/network-layers.svg)
 
-## Why does a computer need both an IP and a MAC address?
+### Subnets and CIDR
 
-This was the part I found hardest to picture. Imagine I move my laptop to a different network and print the same page again. The printer keeps its IP address. What changes is the destination MAC address on the first Ethernet frame, the envelope that carries the IP packet over the local link.
+In CIDR notation, the number after the slash tells us how many initial bits the addresses in a block share. In this example, the first 28 of the 32 IPv4 bits are fixed. The remaining four bits give 16 possible addresses.
 
-### When the printer is on the same network
+```bash
+nmap -sL -n 192.0.2.0/28
+```
 
-![A laptop sends an IP packet for a local printer through a switch. Both sides of the switch show the printer as the destination MAC.](./images/local-delivery.svg)
+- `-sL` (List Scan) lists the selected addresses without checking whether the devices respond.
+- `-n` skips reverse DNS lookups.
 
-If the laptop doesn't know the printer's MAC address, it uses the Address Resolution Protocol (ARP) to ask which device has the printer's IP. The printer replies with its MAC address. The switch forwards the frame without changing its destination MAC.
+The list runs from `192.0.2.0` to `192.0.2.15`. It includes every address in the block, even if no device uses it.
 
-### When the printer is on another network
+### IP and MAC addresses
 
-![The printer stays the IP destination. On the first link the frame goes to the router's local MAC. On the second it goes to the printer's MAC.](./images/routed-delivery.svg)
+The destination IP tells us where the packet is going. The destination MAC tells us which network interface should receive the Ethernet frame on the current link. The frame carries the IP packet.
 
-The laptop now needs the MAC address of its gateway, the router. The router builds a new frame for the printer's network. If it needs the printer's MAC address, it makes its own ARP request there. In this example there is no address translation, so the destination IP stays the same.
+The two diagrams show what changes when a laptop moves to another subnet and sends a print job to the same printer.
+
+#### On the same subnet
+
+![The laptop at 192.0.2.10 sends a frame to the printer at 192.0.2.80. The switch preserves the printer's destination MAC address.](./images/local-delivery.svg)
+
+If the printer's MAC address is missing from the laptop's ARP cache, the laptop broadcasts an Address Resolution Protocol (ARP) request. The printer replies with its MAC address. The switch forwards the print traffic using that address.
+
+#### Across two subnets
+
+![After the laptop moves to 198.51.100.10, the first frame goes to the gateway's MAC address. The router sends a new frame to the printer's MAC address. The destination IP remains 192.0.2.80.](./images/routed-delivery.svg)
+
+The laptop now sends the frame to its default gateway. The router builds a new frame for the printer's subnet. If it needs the printer's MAC address, it sends its own ARP request on that subnet. With no address translation in this example, the printer's IP stays the same throughout.
 
 <details>
 <summary>How does the reply get back to the laptop?</summary>
 
-The printer sends the reply to its own gateway, with the laptop as the IP destination. On the final link the router addresses a new frame to the laptop's MAC. The printer never needs to know that MAC.
+The printer sends the reply to its own gateway, with the laptop as the IP destination. On the final link, the router addresses a new frame to the laptop's MAC address. The printer never needs to know that MAC address.
 
 </details>
 
-In the simulator, I saw ARP before the first ping. When I repeated the ping, I only saw the ping traffic. That made sense once I learned that a computer can temporarily store the IP-to-MAC mapping in its ARP cache.
+## 3. Host discovery methods
 
-## How I would use this at work
+### ARP and ICMP
 
-Suppose an office printer appears in yesterday's inventory but doesn't respond today. If the printer gets its address automatically, I'd check its DHCP lease history to see whether its address changed. I'd also check when the print server last completed a job on that printer.
+ARP can establish that a device on the local link answers for an IPv4 address. A ping checks whether an IP packet can reach the destination and an ICMP Echo Reply can come back.
 
-**Example handover note**
+In the simulator, I saw an ARP request before the first ping. When I repeated the ping, the computer could reuse the address stored in its ARP cache.
 
-> I received no reply from the printer's recorded IP during today's check. DNS still returns its name. I can't confirm whether the printer is offline. I'll compare the recorded address with the latest one assigned to it.
+ICMP (Internet Control Message Protocol) carries diagnostic messages and error reports. The exercise also covered requests for timestamps and subnet masks.
 
-The habit I want to keep is to record the observation first and say what still needs checking.
+### TCP and the three-way handshake
 
-## References
+TCP (Transmission Control Protocol) normally starts a connection with a three-way handshake. Each side announces its initial sequence number and acknowledges the other side's number.
 
-- [Nmap Reference Guide — Host Discovery](https://nmap.org/book/man-host-discovery.html)
-- [RFC 826 — Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826)
-- [RFC 5737 — IPv4 addresses for documentation](https://www.rfc-editor.org/rfc/rfc5737)
+![The client sends SYN. The server replies with SYN and ACK. The client sends ACK to complete the TCP handshake.](./images/tcp-handshake.svg)
+
+Nmap can detect a host without completing this handshake. If no service is listening on a TCP port, the operating system can return a reset (RST). Even a refusal tells us that something responded.
+
+### UDP
+
+UDP (User Datagram Protocol) sends datagrams without a handshake. It does not guarantee delivery, ordering or retransmission. An application can still reply, and the operating system can report a closed UDP port with an ICMP Port Unreachable message.
+
+## 4. Nmap options used in the exercise
+
+I used `-sn` to check for active hosts without running a port scan afterwards. The table shows what each type of check can detect.
+
+| Option | Method | What the check looks for |
+| --- | --- | --- |
+| `-PR` | ARP Ping | An ARP reply on the local network |
+| `-PE` | ICMP Echo | An Echo Reply, as in a standard ping |
+| `-PP` | ICMP Timestamp | A reply containing time information |
+| `-PM` | ICMP Address Mask | A reply containing the subnet mask, using a legacy ICMP message |
+| `-PS` | TCP SYN | A SYN/ACK or a reset |
+| `-PA` | TCP ACK | Usually a reset because the ACK has no matching connection |
+| `-PU` | UDP Ping | A reply from an application or an ICMP Port Unreachable message |
+
+## 5. DNS and hostnames
+
+A forward DNS lookup can find an IP address for a name. A reverse lookup asks for the name recorded for an IP address.
+
+| Lookup | Input | Example result |
+| --- | --- | --- |
+| Forward (A record) | `printer.company.example` | `192.0.2.80` |
+| Reverse (PTR record) | `192.0.2.80` | `printer.company.example` |
+
+During host discovery, Nmap normally looks up names for hosts it considers active. I compared that behaviour with `-n`, which skips reverse lookups, and `-R`, which requests them for every target.
+
+A DNS server can return a name even when the device is offline. This explains why looking up more names did not increase the number of hosts marked as active.
+
+## 6. Key takeaways
+
+- The set of addresses that responded varied with the method I used, even when I checked the same range.
+- A missing reply leaves the device's status uncertain. A firewall may block one type of traffic while allowing another.
+- A closed port can provide evidence of an active host. An open port alone does not establish that a service is vulnerable.
+- My own machine appeared in the local results. Checking its address helped me distinguish it from other devices.
+- One device can have several IP addresses. Comparing the addresses across checks is more useful than adding up the totals.

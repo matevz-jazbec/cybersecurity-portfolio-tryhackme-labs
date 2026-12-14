@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-labelledby="title description">
+<title id="title">How the OSI and TCP/IP models correspond</title>
+<desc id="description">Seven OSI layers are grouped into four TCP/IP layers. TCP and UDP are transport protocols. IP and ICMP belong to the internet layer. ARP works on the local link.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="474" rx="20" fill="#f5f8fc"/>
+<rect x="21" y="17" width="918" height="53" rx="13" fill="#142f4b"/>
+<text x="166" y="51" text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700">OSI model</text>
+<text x="464" y="51" text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700">TCP/IP model</text>
+<text x="778" y="51" text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700">Examples</text>
+<path d="M313 30L313 57" stroke="#668098" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M615 30L615 57" stroke="#668098" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="327" y="83" width="274" height="145" rx="9" fill="#e4f0ff"/>
+<text x="464" y="163.5" text-anchor="middle" font-size="23" fill="#17589c" font-weight="700">Application</text>
+<rect x="626" y="83" width="313" height="145" rx="9" fill="#ffffff"/>
+<rect x="626" y="87" width="5" height="137" rx="2" fill="#17589c"/>
+<text x="782" y="162.5" text-anchor="middle" font-size="21" fill="#142f4b" font-weight="400">HTTP, DNS, SSH</text>
+<rect x="327" y="233" width="274" height="45" rx="9" fill="#def6ed"/>
+<text x="464" y="263.5" text-anchor="middle" font-size="23" fill="#00685c" font-weight="700">Transport</text>
+<rect x="626" y="233" width="313" height="45" rx="9" fill="#ffffff"/>
+<rect x="626" y="237" width="5" height="37" rx="2" fill="#00685c"/>
+<text x="782" y="262.5" text-anchor="middle" font-size="21" fill="#142f4b" font-weight="400">TCP, UDP</text>
+<rect x="327" y="283" width="274" height="45" rx="9" fill="#ddecfd"/>
+<text x="464" y="313.5" text-anchor="middle" font-size="23" fill="#164d8b" font-weight="700">Internet</text>
+<rect x="626" y="283" width="313" height="45" rx="9" fill="#ffffff"/>
+<rect x="626" y="287" width="5" height="37" rx="2" fill="#164d8b"/>
+<text x="782" y="312.5" text-anchor="middle" font-size="21" fill="#142f4b" font-weight="400">IP, ICMP</text>
+<rect x="327" y="333" width="274" height="95" rx="9" fill="#d4f1ed"/>
+<text x="464" y="388.5" text-anchor="middle" font-size="23" fill="#006259" font-weight="700">Network access</text>
+<rect x="626" y="333" width="313" height="95" rx="9" fill="#ffffff"/>
+<rect x="626" y="337" width="5" height="87" rx="2" fill="#006259"/>
+<text x="782" y="362.5" text-anchor="middle" font-size="21" fill="#142f4b" font-weight="400">Ethernet, ARP</text>
+<text x="782" y="412.5" text-anchor="middle" font-size="21" fill="#142f4b" font-weight="400">Cables, radio signals</text>
+<path d="M649 380L914 380" stroke="#d5e0ec" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<rect x="21" y="83" width="281" height="45" rx="9" fill="#e4f0ff"/>
+<circle cx="50" cy="105.5" r="15" fill="#17589c"/>
+<text x="50" y="112" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">7</text>
+<text x="82" y="113" text-anchor="start" font-size="22" fill="#142f4b" font-weight="700">Application</text>
+<path d="M304 105.5L325 105.5" stroke="#17589c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="21" y="133" width="281" height="45" rx="9" fill="#e4f0ff"/>
+<circle cx="50" cy="155.5" r="15" fill="#17589c"/>
+<text x="50" y="162" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">6</text>
+<text x="82" y="163" text-anchor="start" font-size="22" fill="#142f4b" font-weight="700">Presentation</text>
+<path d="M304 155.5L325 155.5" stroke="#17589c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="21" y="183" width="281" height="45" rx="9" fill="#e4f0ff"/>
+<circle cx="50" cy="205.5" r="15" fill="#17589c"/>
+<text x="50" y="212" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">5</text>
+<text x="82" y="213" text-anchor="start" font-size="22" fill="#142f4b" font-weight="700">Session</text>
+<path d="M304 205.5L325 205.5" stroke="#17589c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="21" y="233" width="281" height="45" rx="9" fill="#def6ed"/>
+<circle cx="50" cy="255.5" r="15" fill="#00685c"/>
+<text x="50" y="262" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">4</text>
+<text x="82" y="263" text-anchor="start" font-size="22" fill="#142f4b" font-weight="700">Transport</text>
+<path d="M304 255.5L325 255.5" stroke="#00685c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="21" y="283" width="281" height="45" rx="9" fill="#ddecfd"/>
+<circle cx="50" cy="305.5" r="15" fill="#164d8b"/>
+<text x="50" y="312" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">3</text>
+<text x="82" y="313" text-anchor="start" font-size="22" fill="#142f4b" font-weight="700">Network</text>
+<path d="M304 305.5L325 305.5" stroke="#164d8b" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="21" y="333" width="281" height="45" rx="9" fill="#d4f1ed"/>
+<circle cx="50" cy="355.5" r="15" fill="#006259"/>
+<text x="50" y="362" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">2</text>
+<text x="82" y="363" text-anchor="start" font-size="22" fill="#142f4b" font-weight="700">Data link</text>
+<path d="M304 355.5L325 355.5" stroke="#006259" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="21" y="383" width="281" height="45" rx="9" fill="#d4f1ed"/>
+<circle cx="50" cy="405.5" r="15" fill="#006259"/>
+<text x="50" y="412" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">1</text>
+<text x="82" y="413" text-anchor="start" font-size="22" fill="#142f4b" font-weight="700">Physical</text>
+<path d="M304 405.5L325 405.5" stroke="#006259" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="480" y="456" text-anchor="middle" font-size="18" fill="#3d576d" font-weight="400">The layers correspond roughly because each model groups network functions differently.</text>
+</g></svg>

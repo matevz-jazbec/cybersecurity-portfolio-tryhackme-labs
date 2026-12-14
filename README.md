@@ -1,17 +1,25 @@
-# Cybersecurity Learning Journal
+# My Cybersecurity Learning Journal
 
-I'm learning the basics of defensive security as I move into IT. I use this journal to practise explaining what I tried in a lab, what I observed and what I would check next.
+This journal covers selected topics in defensive cybersecurity, with a focus on protecting IT systems, securing networks and identifying potential threats.
 
-I write for other beginners too. My first entry starts with a device I didn't expect to find on the network — my own.
+I completed the exercises on TryHackMe, a platform for learning cybersecurity through interactive exercises and virtual labs. The platform organises the material into *rooms*, each covering a particular topic at a given difficulty level.
 
-## Lab notes
+What I like about this approach is that I can try a tool, see how it behaves and explore the theory as questions come up. I keep this journal to track my progress, reinforce what I've learned and share it with others interested in cybersecurity.
 
-| Date | Entry | Question I explored |
-| --- | --- | --- |
-| Dec 2026 | [01 · Nmap Live Host Discovery](./01-nmap-live-host-discovery/) | Why did I get different results for the same network? |
+## What I focused on
 
-## About these notes
+- Understanding key concepts
+- Learning to use cybersecurity tools
+- Practical applications
 
-I do the exercises in authorised training environments. I link to the original rooms and use my own examples to explain the ideas behind them.
+## Completed TryHackMe rooms
 
-I use AI to help me understand unfamiliar concepts, edit my notes in English and create diagrams.
+| Date | Room | Difficulty | Objective |
+| --- | --- | --- | --- |
+| December 2026 | [Nmap Live Host Discovery](./01-nmap-live-host-discovery/) | Medium | Identify active devices and understand how they communicate over a network. |
+
+## Notes
+
+In line with TryHackMe's rules, I've left out task solutions and walkthroughs.
+
+I used ChatGPT (OpenAI) to help me understand some of the concepts and prepare this journal.
