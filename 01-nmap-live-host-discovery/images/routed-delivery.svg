@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-labelledby="title description"><title id="title">Delivery across a router</title><desc id="description">The first frame goes to the gateway. The next frame goes to the printer. The printer is the IP destination throughout.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="258" rx="20" fill="#f5f8fc"/>
+<rect x="21" y="17" width="918" height="53" rx="13" fill="#142f4b"/>
+<path d="M98 44H299" stroke="#90ceda" stroke-width="3" stroke-linecap="round"/>
+<path d="M660 44H854" stroke="#90ceda" stroke-width="3" stroke-linecap="round"/><path d="M862 44l-15 -8v16Z" fill="#90ceda"/>
+<text x="480" y="51" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">Destination IP   ·   192.0.2.80</text>
+<rect x="187" y="95" width="198" height="39" rx="19" fill="#e4f0ff"/>
+<text x="286" y="121" text-anchor="middle" fill="#17589c" font-size="22" font-weight="700">Gateway MAC</text>
+<path d="M160 150H404" stroke="#17589c" stroke-width="4" stroke-linecap="round"/><path d="M412 150l-15 -8v16Z" fill="#17589c"/>
+<rect x="575" y="95" width="198" height="39" rx="19" fill="#def6ed"/>
+<text x="674" y="121" text-anchor="middle" fill="#00685c" font-size="22" font-weight="700">Printer MAC</text>
+<path d="M548 150H792" stroke="#00685c" stroke-width="4" stroke-linecap="round"/><path d="M800 150l-15 -8v16Z" fill="#00685c"/>
+<g stroke="#17589c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" transform="translate(95 134)"><rect x="-33" y="-25" width="66" height="44" rx="4" fill="#e4f0ff"/><path d="M-33 19h66l9 10h-84z" fill="#ffffff"/><path d="M-9 24h18" stroke-width="3"/></g>
+<g transform="translate(480 135)" stroke-linejoin="round" stroke-linecap="round"><circle r="36" fill="#142f4b"/><g stroke-width="3.8" fill="none" stroke="#fff"><path d="M-24 0H-6l-7-7m7 7-7 7 M24 0H6l7-7M6 0l7 7M0-6V-24l-7 7M0-24l7 7M0 6V24l-7-7M0 24l7-7"/></g></g>
+<g transform="translate(865 134)" fill="#ffffff" stroke="#00685c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-22-9v-23h44v23"/><rect x="-36" y="-13" width="72" height="36" rx="5" fill="#def6ed"/><path d="M-22 8h44v24h-44z"/><path d="M-12 17h24m-24 7h15m17-28h6" stroke-width="3"/></g>
+<text x="95" y="202" text-anchor="middle" fill="#142f4b" font-size="22" font-weight="700">Laptop</text>
+<text x="95" y="232" text-anchor="middle" fill="#3d576d" font-size="21" font-weight="400">198.51.100.10</text>
+<text x="480" y="202" text-anchor="middle" fill="#142f4b" font-size="22" font-weight="700">Router</text>
+<text x="480" y="232" text-anchor="middle" fill="#3d576d" font-size="21" font-weight="400">Two networks</text>
+<text x="865" y="202" text-anchor="middle" fill="#142f4b" font-size="22" font-weight="700">Printer</text>
+<text x="865" y="232" text-anchor="middle" fill="#3d576d" font-size="21" font-weight="400">192.0.2.80</text>
+</g></svg>
