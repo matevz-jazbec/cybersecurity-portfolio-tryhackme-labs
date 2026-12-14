@@ -4,116 +4,142 @@
 
 ## 1. Objective
 
-I compared several ways to identify active devices (hosts) on a network.
+The aim of this exercise was to learn about different methods of discovering active devices on a computer network and to understand how network protocols work when checking whether those devices are reachable.
 
 ### Topics covered
 
-- Network communication and subnets
+- The basics of network communication and subnets
 - ARP, ICMP, TCP and UDP
 - Using Nmap in the Linux terminal
-- Looking up hostnames with DNS
+- Obtaining additional information through DNS
 
-Nmap (Network Mapper) is an open-source tool for exploring networks and assessing their security. Host discovery checks which devices respond. A port scan can then check which ports on a device are open.
+Nmap (Network Mapper) is an open-source tool for exploring networks and assessing their security.
+
+Host discovery is often the first step before scanning for open ports (port scanning).
 
 ## 2. Network fundamentals
 
 ### The OSI and TCP/IP models
 
-The OSI and TCP/IP models group network functions into layers. ARP works on the local link, ICMP at the internet layer, and TCP and UDP at the transport layer.
+To understand the different methods of host discovery, it helps to know the layers of network communication and which layer each protocol operates at.
 
 ![The OSI application, presentation and session layers map to the TCP/IP application layer. The transport layers correspond. The OSI network layer maps to the internet layer, and the data link and physical layers map to the network access layer.](./images/network-layers.svg)
 
 ### Subnets and CIDR
 
-In CIDR notation, the number after the slash tells us how many initial bits the addresses in a block share. In this example, the first 28 of the 32 IPv4 bits are fixed. The remaining four bits give 16 possible addresses.
+CIDR (Classless Inter-Domain Routing) notation defines the range of IP addresses in a subnet.
+
+When specifying targets, I also used Nmap to list the selected IP addresses without checking whether the devices were reachable.
 
 ```bash
 nmap -sL -n 192.0.2.0/28
 ```
 
-- `-sL` (List Scan) lists the selected addresses without checking whether the devices respond.
-- `-n` skips reverse DNS lookups.
-
-The list runs from `192.0.2.0` to `192.0.2.15`. It includes every address in the block, even if no device uses it.
+- `-sL` (List Scan) lists the target addresses.
+- `-n` disables reverse DNS lookups.
+- `/28` specifies a block of 16 IPv4 addresses.
 
 ### IP and MAC addresses
 
-The destination IP tells us where the packet is going. The destination MAC tells us which network interface should receive the Ethernet frame on the current link. The frame carries the IP packet.
+The destination IP address identifies the final destination of a packet. The destination MAC address identifies the network interface that should receive the frame on the current link.
 
-The two diagrams show what changes when a laptop moves to another subnet and sends a print job to the same printer.
+ARP (Address Resolution Protocol) is used to find the MAC address associated with a known IPv4 address on the local network.
 
 #### On the same subnet
 
 ![The laptop at 192.0.2.10 sends a frame to the printer at 192.0.2.80. The switch preserves the printer's destination MAC address.](./images/local-delivery.svg)
 
-If the printer's MAC address is missing from the laptop's ARP cache, the laptop broadcasts an Address Resolution Protocol (ARP) request. The printer replies with its MAC address. The switch forwards the print traffic using that address.
+If a computer does not yet know the destination device's MAC address, it broadcasts an ARP request. The device with the requested IPv4 address replies with its MAC address.
+
+The computer temporarily stores this information in its ARP cache, so it often does not need to repeat the request the next time it communicates with that device.
 
 #### Across two subnets
 
 ![After the laptop moves to 198.51.100.10, the first frame goes to the gateway's MAC address. The router sends a new frame to the printer's MAC address. The destination IP remains 192.0.2.80.](./images/routed-delivery.svg)
 
-The laptop now sends the frame to its default gateway. The router builds a new frame for the printer's subnet. If it needs the printer's MAC address, it sends its own ARP request on that subnet. With no address translation in this example, the printer's IP stays the same throughout.
+When communicating with a device on another subnet, the computer uses the MAC address of its default gateway.
 
-<details>
-<summary>How does the reply get back to the laptop?</summary>
+The router then forwards the packet towards its destination in a new frame.
 
-The printer sends the reply to its own gateway, with the laptop as the IP destination. On the final link, the router addresses a new frame to the laptop's MAC address. The printer never needs to know that MAC address.
-
-</details>
+In ordinary routing without address translation, the destination IP address stays the same, while the MAC addresses change as the packet crosses from one Ethernet network to another.
 
 ## 3. Host discovery methods
 
-### ARP and ICMP
+During the exercise, I tested several host discovery methods and compared their results.
 
-ARP can establish that a device on the local link answers for an IPv4 address. A ping checks whether an IP packet can reach the destination and an ICMP Echo Reply can come back.
+| Method | Protocol | How it works |
+| --- | --- | --- |
+| ARP Ping | ARP | Requests the MAC address of a device on the local network. |
+| Echo Request | ICMP | Checks whether a device responds to a standard ping. |
+| Timestamp Request | ICMP | Requests time information. |
+| Address Mask Request | ICMP | Uses a legacy message to request the subnet mask. |
+| SYN Ping | TCP | Checks the response to a request to establish a connection. |
+| ACK Ping | TCP | Checks the response to a TCP acknowledgement segment. |
+| UDP Ping | UDP | Checks for a reply from a service or a related ICMP message. |
 
-In the simulator, I saw an ARP request before the first ping. When I repeated the ping, the computer could reuse the address stored in its ARP cache.
+### ICMP
 
-ICMP (Internet Control Message Protocol) carries diagnostic messages and error reports. The exercise also covered requests for timestamps and subnet masks.
+ICMP (Internet Control Message Protocol) carries diagnostic messages and error reports across a network.
+
+The familiar `ping` command uses two types of ICMP message, Echo Request and Echo Reply.
 
 ### TCP and the three-way handshake
 
-TCP (Transmission Control Protocol) normally starts a connection with a three-way handshake. Each side announces its initial sequence number and acknowledges the other side's number.
+TCP (Transmission Control Protocol) normally establishes a connection between two devices before transferring data. This process is called the *three-way handshake*.
 
 ![The client sends SYN. The server replies with SYN and ACK. The client sends ACK to complete the TCP handshake.](./images/tcp-handshake.svg)
 
-Nmap can detect a host without completing this handshake. If no service is listening on a TCP port, the operating system can return a reset (RST). Even a refusal tells us that something responded.
+1. **SYN** – The client requests a connection and sends its initial sequence number.
+2. **SYN/ACK** – The server acknowledges the request and sends its own initial sequence number.
+3. **ACK** – The client acknowledges the server's initial sequence number, completing the handshake.
+
+The RST (Reset) flag is also relevant to host discovery. A computer can reject a connection request by sending a reset, which also shows that it is responding.
 
 ### UDP
 
-UDP (User Datagram Protocol) sends datagrams without a handshake. It does not guarantee delivery, ordering or retransmission. An application can still reply, and the operating system can report a closed UDP port with an ICMP Port Unreachable message.
+UDP (User Datagram Protocol) sends datagrams without first establishing a connection. It does not guarantee delivery, ordering or retransmission of lost data.
 
-## 4. Nmap options used in the exercise
+A network service can still reply, or the operating system can return an ICMP Port Unreachable message.
 
-I used `-sn` to check for active hosts without running a port scan afterwards. The table shows what each type of check can detect.
+## 4. Using Nmap
 
-| Option | Method | What the check looks for |
+### Options used in the exercise
+
+| Option | Name | Purpose |
 | --- | --- | --- |
-| `-PR` | ARP Ping | An ARP reply on the local network |
-| `-PE` | ICMP Echo | An Echo Reply, as in a standard ping |
-| `-PP` | ICMP Timestamp | A reply containing time information |
-| `-PM` | ICMP Address Mask | A reply containing the subnet mask, using a legacy ICMP message |
-| `-PS` | TCP SYN | A SYN/ACK or a reset |
-| `-PA` | TCP ACK | Usually a reset because the ACK has no matching connection |
-| `-PU` | UDP Ping | A reply from an application or an ICMP Port Unreachable message |
+| `-sL` | List Scan | List target addresses. |
+| `-sn` | No Port Scan | Perform host discovery without a port scan. |
+| `-n` | No DNS Resolution | Disable reverse DNS lookups. |
+| `-R` | Reverse DNS | Request reverse DNS lookups for all target addresses. |
+| `-PR` | ARP Ping | Check for an ARP reply. |
+| `-PE` | ICMP Echo | Check for an ICMP Echo Reply. |
+| `-PP` | ICMP Timestamp | Check for an ICMP Timestamp Reply. |
+| `-PM` | ICMP Address Mask | Check for an ICMP Address Mask Reply. |
+| `-PS` | TCP SYN Ping | Check for a response to a TCP SYN segment. |
+| `-PA` | TCP ACK Ping | Check for a response to a TCP ACK segment. |
+| `-PU` | UDP Ping | Check for a response to a UDP datagram. |
 
 ## 5. DNS and hostnames
 
-A forward DNS lookup can find an IP address for a name. A reverse lookup asks for the name recorded for an IP address.
+DNS (Domain Name System) associates domain names with IP addresses. A reverse DNS lookup can find the name associated with a known IP address.
 
 | Lookup | Input | Example result |
 | --- | --- | --- |
 | Forward (A record) | `printer.company.example` | `192.0.2.80` |
 | Reverse (PTR record) | `192.0.2.80` | `printer.company.example` |
 
-During host discovery, Nmap normally looks up names for hosts it considers active. I compared that behaviour with `-n`, which skips reverse lookups, and `-R`, which requests them for every target.
+Hostnames can give clues about the roles of individual devices on a network.
 
-A DNS server can return a name even when the device is offline. This explains why looking up more names did not increase the number of hosts marked as active.
+I compared how Nmap handles DNS by default and with the `-n` and `-R` options.
+
+A DNS record alone does not establish that a device is currently active.
 
 ## 6. Key takeaways
 
-- The set of addresses that responded varied with the method I used, even when I checked the same range.
-- A missing reply leaves the device's status uncertain. A firewall may block one type of traffic while allowing another.
-- A closed port can provide evidence of an active host. An open port alone does not establish that a service is vulnerable.
-- My own machine appeared in the local results. Checking its address helped me distinguish it from other devices.
-- One device can have several IP addresses. Comparing the addresses across checks is more useful than adding up the totals.
+- Different discovery methods can detect different numbers of active devices on the same network.
+- A lack of response does not necessarily mean that a device is switched off.
+- A firewall can prevent a device from responding to certain types of network traffic.
+- Even a response from a closed port can indicate that a device is reachable.
+- An open port alone does not establish that a service is vulnerable.
+- The number of IP addresses detected does not necessarily correspond to the number of physical devices.
+- Comparing results from different methods can provide a more reliable picture of the network.
