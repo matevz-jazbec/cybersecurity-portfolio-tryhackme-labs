@@ -22,6 +22,4 @@ I keep this journal to track my progress, reinforce what I've learned and share 
 
 ## Notes
 
-In line with TryHackMe's rules, I have not published solutions to the tasks or walkthroughs in this journal.
-
-I used AI (ChatGPT, OpenAI) to help me prepare this journal.
+In line with TryHackMe's rules, I have not published solutions to the tasks or walkthroughs in this journal. I used AI to help me prepare this journal.
