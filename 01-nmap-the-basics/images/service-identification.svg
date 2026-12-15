@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="218" viewBox="0 0 960 218" role="img" aria-labelledby="title description">
+<title id="title">How to read service identification results</title>
+<desc id="description">The fictional host web-demo has an HTTPS service on TCP port 443. The service response suggests nginx 1.26.3.</desc>
+<rect width="960" height="218" rx="18" fill="#f5f8fc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142f4b" text-anchor="middle">
+<text x="480" y="36" font-size="24" fill="#142f4b" font-weight="700">From a host to a software version</text>
+<rect x="20" y="60" width="202" height="99" rx="11" fill="#e2edf7"/>
+<text x="121" y="93" font-size="16" fill="#465e75" font-weight="700">HOST</text>
+<text x="121" y="133" font-size="24" fill="#142f4b" font-weight="700">web-demo</text>
+<path d="M226 111 L245 111" fill="none" stroke="#465e75" stroke-width="3"/>
+<path d="M254 111 l-12 -7 v14 Z" fill="#465e75"/>
+<rect x="259" y="60" width="202" height="99" rx="11" fill="#e2edf7"/>
+<text x="360" y="93" font-size="16" fill="#465e75" font-weight="700">PORT</text>
+<text x="360" y="133" font-size="24" fill="#142f4b" font-weight="700">443/tcp</text>
+<path d="M465 111 L484 111" fill="none" stroke="#465e75" stroke-width="3"/>
+<path d="M493 111 l-12 -7 v14 Z" fill="#465e75"/>
+<rect x="498" y="60" width="202" height="99" rx="11" fill="#e2edf7"/>
+<text x="599" y="93" font-size="16" fill="#465e75" font-weight="700">SERVICE</text>
+<text x="599" y="133" font-size="24" fill="#142f4b" font-weight="700">HTTPS</text>
+<path d="M704 111 L723 111" fill="none" stroke="#465e75" stroke-width="3"/>
+<path d="M732 111 l-12 -7 v14 Z" fill="#465e75"/>
+<rect x="737" y="60" width="202" height="99" rx="11" fill="#d9f1eb"/>
+<text x="838" y="93" font-size="16" fill="#006c64" font-weight="700">SOFTWARE</text>
+<text x="838" y="133" font-size="24" fill="#006c64" font-weight="700">nginx 1.26.3</text>
+<text x="480" y="194" font-size="19" fill="#465e75" font-weight="400">Illustrative example only. Identifying the software requires more than the port number.</text>
+
+</g>
+</svg>

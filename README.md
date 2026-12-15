@@ -18,7 +18,8 @@ I keep this journal to track my progress, reinforce what I've learned and share 
 
 | Date | Room | Difficulty | Objective |
 | --- | --- | --- | --- |
-| December 2026 | [Nmap Live Host Discovery](./01-nmap-live-host-discovery/) | Medium | Discover active devices and understand the basics of network communication. |
+| December 2026 | [Nmap: The Basics](./01-nmap-the-basics/) | Easy | Identify reachable hosts, interpret port states and recognise services and their versions. |
+| December 2026 | [Nmap Live Host Discovery](./02-nmap-live-host-discovery/) | Medium | Discover active devices and understand the basics of network communication. |
 
 ## Notes
 

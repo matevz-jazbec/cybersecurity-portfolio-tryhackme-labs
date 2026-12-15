@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="397" viewBox="0 0 960 397" role="img" aria-labelledby="title description">
+<title id="title">TCP Connect Scan and TCP SYN Scan</title>
+<desc id="description">The client sends SYN and receives SYN/ACK. An ACK completes the handshake in the Connect Scan. A reset ends the SYN Scan before the connection is established.</desc>
+<rect width="960" height="397" rx="18" fill="#f5f8fc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142f4b" text-anchor="middle">
+<text x="480" y="35" font-size="24" fill="#142f4b" font-weight="700">How the two scans handle an open TCP port</text>
+<rect x="20" y="54" width="454" height="321" rx="13" fill="#fff"/>
+<rect x="20" y="54" width="454" height="48" rx="10" fill="#142f4b"/>
+<text x="249" y="86" font-size="22" fill="#fff" font-weight="700">TCP Connect Scan</text>
+<text x="75" y="131" font-size="18" fill="#465e75" font-weight="700">Client</text>
+<text x="423" y="131" font-size="18" fill="#465e75" font-weight="700">Server</text>
+<path d="M75 144V311 M423 144V311" fill="none" stroke="#97afc4" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M75 170 L414 170" fill="none" stroke="#235a8e" stroke-width="3"/>
+<path d="M423 170 l-12 -7 v14 Z" fill="#235a8e"/>
+<rect x="192" y="152" width="114" height="36" rx="6" fill="#fff"/>
+<text x="249" y="177" font-size="20" fill="#235a8e" font-weight="700">SYN</text>
+<path d="M423 228 L84 228" fill="none" stroke="#235a8e" stroke-width="3"/>
+<path d="M75 228 l12 -7 v14 Z" fill="#235a8e"/>
+<rect x="192" y="210" width="114" height="36" rx="6" fill="#fff"/>
+<text x="249" y="235" font-size="20" fill="#235a8e" font-weight="700">SYN/ACK</text>
+<path d="M75 286 L414 286" fill="none" stroke="#006c64" stroke-width="3"/>
+<path d="M423 286 l-12 -7 v14 Z" fill="#006c64"/>
+<rect x="192" y="268" width="114" height="36" rx="6" fill="#fff"/>
+<text x="249" y="293" font-size="20" fill="#006c64" font-weight="700">ACK</text>
+<rect x="33" y="319" width="428" height="44" rx="9" fill="#e0f4ee"/>
+<text x="249" y="348" font-size="19" fill="#006c64" font-weight="700">Connection established</text>
+<rect x="486" y="54" width="454" height="321" rx="13" fill="#fff"/>
+<rect x="486" y="54" width="454" height="48" rx="10" fill="#142f4b"/>
+<text x="715" y="86" font-size="22" fill="#fff" font-weight="700">TCP SYN Scan</text>
+<text x="541" y="131" font-size="18" fill="#465e75" font-weight="700">Client</text>
+<text x="889" y="131" font-size="18" fill="#465e75" font-weight="700">Server</text>
+<path d="M541 144V311 M889 144V311" fill="none" stroke="#97afc4" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M541 170 L880 170" fill="none" stroke="#235a8e" stroke-width="3"/>
+<path d="M889 170 l-12 -7 v14 Z" fill="#235a8e"/>
+<rect x="658" y="152" width="114" height="36" rx="6" fill="#fff"/>
+<text x="715" y="177" font-size="20" fill="#235a8e" font-weight="700">SYN</text>
+<path d="M889 228 L550 228" fill="none" stroke="#235a8e" stroke-width="3"/>
+<path d="M541 228 l12 -7 v14 Z" fill="#235a8e"/>
+<rect x="658" y="210" width="114" height="36" rx="6" fill="#fff"/>
+<text x="715" y="235" font-size="20" fill="#235a8e" font-weight="700">SYN/ACK</text>
+<path d="M541 286 L880 286" fill="none" stroke="#99401d" stroke-width="3"/>
+<path d="M889 286 l-12 -7 v14 Z" fill="#99401d"/>
+<rect x="658" y="268" width="114" height="36" rx="6" fill="#fff"/>
+<text x="715" y="293" font-size="20" fill="#99401d" font-weight="700">RST</text>
+<rect x="499" y="319" width="428" height="44" rx="9" fill="#fcefe6"/>
+<text x="715" y="348" font-size="19" fill="#99401d" font-weight="700">Handshake interrupted</text>
+
+</g>
+</svg>
