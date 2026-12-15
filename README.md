@@ -15,6 +15,5 @@ Each entry covers key concepts, the tools used, how to interpret the results and
 
 ## Notes
 
-In accordance with TryHackMe's rules, this journal does not include task solutions or walkthroughs.
-
+In accordance with TryHackMe's rules, this journal does not include task solutions or walkthroughs.  
 AI was used to assist in preparing the documentation.
