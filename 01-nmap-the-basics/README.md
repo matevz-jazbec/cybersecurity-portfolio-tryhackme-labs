@@ -6,8 +6,6 @@
 
 Use Nmap (Network Mapper) to find reachable hosts, check which ports are open and identify the services listening on them. A key part of the exercise was learning what the results can tell us and where the evidence is inconclusive.
 
-**Tools** · Nmap and the Linux terminal
-
 ## 1. Host Discovery - Who Is Online?
 
 Nmap accepts a single IP address, a range of addresses, a subnet in CIDR notation or a hostname. Checking the scope of a scan and checking which hosts respond are two separate tasks.
