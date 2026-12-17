@@ -38,6 +38,8 @@ A single host can run several network services. TCP and UDP use port numbers to 
 
 **Lab observation.** Both TCP scans identified the same open ports. The UDP scan took considerably longer and was stopped before it finished, so its results were incomplete.
 
+Opening the lab website in Firefox confirmed that the web service was accessible on the TCP port identified by Nmap.
+
 | State | What the result means |
 | --- | --- |
 | `open` | A service is accepting connections or datagrams on this port. |
@@ -50,8 +52,6 @@ A response from a closed port can still provide evidence that the host is online
 ## 3. Version Detection - Extract More Information
 
 A port number suggests which service might be running. Identifying the software requires additional evidence from the service itself.
-
-![Illustrative example. On the host web-demo, port 443 TCP serves HTTPS. The service response identifies the software as nginx version 1.26.3.](./images/service-identification.svg)
 
 | Option | Feature | What it identifies |
 | --- | --- | --- |
