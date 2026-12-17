@@ -21,16 +21,12 @@ On a local IPv4 network, ARP can identify the MAC address associated with an IP 
 
 A single host can run several network services. TCP and UDP use port numbers to direct traffic to the appropriate service.
 
-### Comparing TCP, UDP and ICMP
-
 | Feature | TCP | UDP | ICMP |
 | --- | --- | --- | --- |
 | Main role | Reliable, ordered delivery | Datagram delivery with low overhead | Diagnostics and error reporting |
 | Connection setup | Yes | No | No |
 | Port numbers | Yes | Yes | No |
 | Examples | HTTPS, SSH | DNS, DHCP | Ping |
-
-### Comparing scan types
 
 | Option | Scan type | How it works |
 | --- | --- | --- |
@@ -41,8 +37,6 @@ A single host can run several network services. TCP and UDP use port numbers to 
 ![On an open TCP port, both scans receive SYN/ACK. The Connect Scan completes the handshake with ACK. The SYN Scan ends the attempt with RST.](./images/tcp-scan-comparison.svg)
 
 **Lab observation.** Both TCP scans identified the same open ports. The UDP scan took considerably longer and was stopped before it finished, so its results were incomplete.
-
-### Interpreting port states
 
 | State | What the result means |
 | --- | --- |
