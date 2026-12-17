@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="338" viewBox="0 0 1000 338" role="img" aria-labelledby="title description">
+<title id="title">Sending a packet to a printer on the same subnet or a different subnet</title>
+<desc id="description">On the same subnet, the switch forwards the frame to the printer without changing its destination MAC address. On different subnets, the laptop addresses the first frame to its gateway. The router sends a new frame to the printer. The destination IP is 192.0.2.80 in both cases.</desc>
+<rect width="1000" height="338" rx="18" fill="#f5f8fc"/>
+<path d="M24 169H750" stroke="#c8d6e4" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#142f4b" font-size="21" font-weight="700">
+<rect x="780" y="16" width="204" height="306" rx="14" fill="#e1f4ec" stroke="#abdbcc" stroke-width="1.5"/>
+<g transform="translate(882 120) scale(1.12)" fill="#ffffff" stroke="#00685c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-22-9v-23h44v23"/><rect x="-36" y="-13" width="72" height="36" rx="5" fill="#def6ed"/><path d="M-22 8h44v24h-44z"/><path d="M-12 17h24m-24 7h15m17-28h6" stroke-width="3"/></g>
+
+<text x="882" y="191" font-size="24">Printer</text>
+<text x="882" y="222" font-weight="400" fill="#135b4f">192.0.2.80/24</text>
+<g transform="translate(0 0)">
+<text x="121" y="36" font-size="22">Same subnet</text>
+<g transform="translate(121 82)"><g stroke="#17589c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" transform="scale(0.86)"><rect x="-33" y="-25" width="66" height="44" rx="4" fill="#e4f0ff"/><path d="M-33 19h66l9 10h-84z" fill="#ffffff"/><path d="M-9 24h18" stroke-width="3"/></g>
+</g>
+<text x="121" y="141" font-size="19" font-weight="400" fill="#354e65">192.0.2.10/24</text>
+<text x="298" y="66" fill="#087454">Printer MAC</text>
+<path d="M178 86H406" stroke="#087454" stroke-width="4"/>
+<path d="M421 86l-18 -9v18Z" fill="#087454"/>
+<g transform="translate(480 85)"><g transform="translate(-480 -135)"><rect x="438" y="112" width="84" height="47" rx="8" fill="#142f4b"/>
+<rect x="447" y="137" width="10" height="10" rx="1" fill="#ffffff"/>
+<rect x="461" y="137" width="10" height="10" rx="1" fill="#ffffff"/>
+<rect x="475" y="137" width="10" height="10" rx="1" fill="#ffffff"/>
+<rect x="489" y="137" width="10" height="10" rx="1" fill="#ffffff"/>
+<rect x="503" y="137" width="10" height="10" rx="1" fill="#ffffff"/>
+<rect x="447" y="122" width="8" height="4" rx="1" fill="#8de7cd"/>
+<rect x="460" y="122" width="8" height="4" rx="1" fill="#8de7cd"/>
+<rect x="473" y="122" width="8" height="4" rx="1" fill="#8de7cd"/>
+</g></g>
+<text x="480" y="141">Switch</text>
+<text x="657" y="66" fill="#087454">Printer MAC</text>
+<path d="M540 86H765" stroke="#087454" stroke-width="4"/>
+<path d="M780 86l-18 -9v18Z" fill="#087454"/>
+</g>
+<g transform="translate(0 169)">
+<text x="121" y="36" font-size="22">Different subnets</text>
+<g transform="translate(121 82)"><g stroke="#17589c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" transform="scale(0.86)"><rect x="-33" y="-25" width="66" height="44" rx="4" fill="#e4f0ff"/><path d="M-33 19h66l9 10h-84z" fill="#ffffff"/><path d="M-9 24h18" stroke-width="3"/></g>
+</g>
+<text x="121" y="141" font-size="19" font-weight="400" fill="#354e65">198.51.100.10/24</text>
+<text x="298" y="66" fill="#175aa3">Gateway MAC</text>
+<path d="M178 86H406" stroke="#175aa3" stroke-width="4"/>
+<path d="M421 86l-18 -9v18Z" fill="#175aa3"/>
+<g transform="translate(480 85)"><g transform="scale(0.92)" stroke-linejoin="round" stroke-linecap="round"><circle r="36" fill="#142f4b"/><g stroke-width="3.8" fill="none" stroke="#fff"><path d="M-24 0H-6l-7-7m7 7-7 7 M24 0H6l7-7M6 0l7 7M0-6V-24l-7 7M0-24l7 7M0 6V24l-7-7M0 24l7-7"/></g></g>
+</g>
+<text x="480" y="141">Router</text>
+<text x="657" y="66" fill="#087454">Printer MAC</text>
+<path d="M540 86H765" stroke="#087454" stroke-width="4"/>
+<path d="M780 86l-18 -9v18Z" fill="#087454"/>
+</g>
+</g></svg>
