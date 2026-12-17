@@ -1,10 +1,8 @@
-# Cybersecurity Learning Journal
+# Cybersecurity Portfolio | TryHackMe Labs
 
-A collection of practical exercises and technical notes on network security, threat detection and the protection of information systems.
+A collection of technical notes from practical exercises completed on [TryHackMe](https://tryhackme.com/), a cybersecurity training platform.
 
-The exercises were completed on [TryHackMe](https://tryhackme.com/), a cybersecurity learning platform that offers hands-on practice in virtual labs.
-
-Each entry covers key concepts, the tools used, how to interpret the results and how the skills apply in a business environment.
+The notes for each room cover key concepts, the tools used and practical applications in a business environment.
 
 ## Completed TryHackMe Rooms
 
@@ -15,5 +13,5 @@ Each entry covers key concepts, the tools used, how to interpret the results and
 
 ## Notes
 
-In accordance with TryHackMe's rules, this journal does not include task solutions or walkthroughs.  
+In accordance with TryHackMe's rules, this portfolio does not include task solutions or walkthroughs.  
 AI was used to assist in preparing the documentation.
