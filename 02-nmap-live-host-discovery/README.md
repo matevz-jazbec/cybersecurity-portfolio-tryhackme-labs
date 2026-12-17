@@ -20,22 +20,13 @@ A subnet is a logical division of an IP network. Whether the destination is on t
 
 To send an IPv4 packet to a printer on the same Ethernet network, a computer needs the printer's MAC address. If the address is missing from its ARP cache, the computer uses the Address Resolution Protocol (ARP) to look it up.
 
-![The laptop at 192.0.2.10 sends a frame to the printer at 192.0.2.80. The switch preserves the printer's destination MAC address.](./images/local-delivery.svg)
-
 The switch forwards the frame without changing its source or destination MAC address.
 
 When the laptop moves to another subnet, it sends the first frame to its default gateway. The printer remains the destination of the IP packet.
 
-![After the laptop moves to 198.51.100.10, the first frame goes to the gateway's MAC address. The router sends a new frame to the printer's MAC address. The destination IP remains 192.0.2.80.](./images/routed-delivery.svg)
+![On the same subnet, the laptop sends the frame to the printer’s MAC address via a switch. On a different subnet, it sends the frame to the gateway’s MAC address. The router forwards the packet to the same printer at 192.0.2.80.](./images/subnet-comparison.svg)
 
 In ordinary routing without network address translation (NAT), the source and destination IP addresses stay the same. The router uses new source and destination MAC addresses when it forwards the packet onto the next Ethernet network.
-
-| In this example | Same subnet | Different subnets |
-| --- | --- | --- |
-| Can the laptop send a frame directly to the printer? | Yes | No |
-| Is a router required? | No | Yes |
-| Destination MAC address of the first frame | Printer's MAC address | Gateway's MAC address |
-| Destination IP address of the packet | Printer's IP address | Printer's IP address |
 
 Two experiments in a network simulator tracked which devices received an ARP request and whether the intended device replied. Sending the requests from different subnets illustrated the limits of ARP broadcast delivery across networks.
 
