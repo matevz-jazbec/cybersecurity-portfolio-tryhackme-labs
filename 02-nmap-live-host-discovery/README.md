@@ -45,13 +45,6 @@ Host discovery relies on protocols at different layers of the TCP/IP model.
 
 ![The OSI application, presentation and session layers map to the TCP/IP application layer. The transport layers correspond. The OSI network layer maps to the internet layer, and the data link and physical layers map to the network access layer.](./images/network-layers.svg)
 
-| Protocol | TCP/IP layer | Main function |
-| --- | --- | --- |
-| ARP | Network access | Maps an IPv4 address to a MAC address on the local link. |
-| ICMP | Internet | Carries diagnostic messages and reports network errors. |
-| TCP | Transport | Delivers data reliably and in order. |
-| UDP | Transport | Sends datagrams without establishing a connection first. |
-
 A device may respond to one type of traffic and remain silent for another. Firewall rules, operating system settings and network configuration can all affect which replies reach the sender.
 
 The simulator exercises used ICMP Echo Requests (ping) to compare communication within a subnet and across subnets.
@@ -130,15 +123,9 @@ A missing ping reply alone does not establish that a device is offline.
 
 Responses to transport layer traffic can also provide evidence that a host is reachable.
 
-The Transmission Control Protocol (TCP) normally establishes a connection before transferring application data.
+TCP establishes a connection through a three-way handshake.
 
 ![The client sends SYN. The server replies with SYN and ACK. The client sends ACK to complete the TCP handshake.](./images/tcp-handshake.svg)
-
-| Step | TCP flags | What happens |
-| --- | --- | --- |
-| 1 | SYN | The client requests a connection and sends its initial sequence number. |
-| 2 | SYN/ACK | The server acknowledges the request and sends its own initial sequence number. |
-| 3 | ACK | The client acknowledges the server's response, completing the handshake. |
 
 A TCP reset (RST) can indicate that a connection attempt was rejected. That rejection can still provide evidence of reachability.
 
