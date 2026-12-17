@@ -10,6 +10,7 @@ The notes for each room cover key concepts, the tools used and practical applica
 | --- | --- | --- |
 | [Nmap: The Basics](./01-nmap-the-basics/) | Easy | Discovering hosts, scanning ports, identifying services and their versions, and interpreting scan results. |
 | [Nmap Live Host Discovery](./02-nmap-live-host-discovery/) | Medium | Defining subnet ranges, comparing host discovery methods using ARP, ICMP, TCP and UDP, and interpreting reverse DNS lookups. |
+| [Wireshark: The Basics](./03-wireshark-the-basics/) | Easy | Analysing packet captures, applying display filters, reconstructing HTTP exchanges and extracting transferred files. |
 
 ## Notes
 
