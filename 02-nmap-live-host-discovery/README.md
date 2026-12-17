@@ -18,15 +18,11 @@ A subnet is a logical division of an IP network. Whether the destination is on t
 | Router | Forwards IP packets between networks. |
 | Default gateway | The router a host uses when it has no more specific route to the destination. |
 
-### On the same subnet
-
 To send an IPv4 packet to a printer on the same Ethernet network, a computer needs the printer's MAC address. If the address is missing from its ARP cache, the computer uses the Address Resolution Protocol (ARP) to look it up.
 
 ![The laptop at 192.0.2.10 sends a frame to the printer at 192.0.2.80. The switch preserves the printer's destination MAC address.](./images/local-delivery.svg)
 
 The switch forwards the frame without changing its source or destination MAC address.
-
-### Across two subnets
 
 When the laptop moves to another subnet, it sends the first frame to its default gateway. The printer remains the destination of the IP packet.
 
@@ -40,6 +36,8 @@ In ordinary routing without network address translation (NAT), the source and de
 | Is a router required? | No | Yes |
 | Destination MAC address of the first frame | Printer's MAC address | Gateway's MAC address |
 | Destination IP address of the packet | Printer's IP address | Printer's IP address |
+
+Two experiments in a network simulator tracked which devices received an ARP request and whether the intended device replied. Sending the requests from different subnets illustrated the limits of ARP broadcast delivery across networks.
 
 ## 2. Understanding Hosts Discovery through TCP/IP Layer
 
@@ -56,6 +54,10 @@ Host discovery relies on protocols at different layers of the TCP/IP model.
 
 A device may respond to one type of traffic and remain silent for another. Firewall rules, operating system settings and network configuration can all affect which replies reach the sender.
 
+The simulator exercises used ICMP Echo Requests (ping) to compare communication within a subnet and across subnets.
+
+The Network Log showed the sequence of ARP and ICMP requests and replies. Repeating the ping showed how the ARP cache affected the number of packets exchanged.
+
 ## 3. Enumerating Targets
 
 The first step is to define the scope of the check. Nmap accepts individual addresses, address ranges, subnets and hostnames.
@@ -66,8 +68,6 @@ The first step is to define the scope of the check. Nmap accepts individual addr
 | IP range | `192.0.2.10-20` | All addresses from .10 to .20 inclusive. |
 | CIDR notation | `192.0.2.0/28` | A block of 16 IPv4 addresses. |
 | Hostname | `printer.company.example` | A device identified by name. |
-
-### CIDR notation
 
 In Classless Inter-Domain Routing (CIDR) notation, the number after the slash specifies how many bits of the IP address form the network prefix.
 
@@ -82,12 +82,14 @@ In Classless Inter-Domain Routing (CIDR) notation, the number after the slash sp
 
 In each of these subnets, the first address identifies the network and the last is the broadcast address.
 
-### Listing addresses and checking reachability
-
 | Option | Scan type | What it establishes |
 | --- | --- | --- |
 | `-sL` | List Scan | Which addresses fall within the specified scope. |
 | `-sn` | Ping Scan | Which hosts appear to be online, without scanning their ports. |
+
+The exercises involved identifying the first IP address in a subnet specified in CIDR notation and calculating the total number of IP addresses in a range spanning multiple octets.
+
+List Scan provides a preview of the IP addresses included in the selected scope.
 
 Reviewing the address list first helps keep a scan within the authorised scope.
 
@@ -104,7 +106,7 @@ The sender temporarily stores the IP-to-MAC mapping in its ARP cache.
 | --- | --- | --- |
 | `-PR` | ARP Ping | Check for ARP replies on the local network. |
 
-### Lab observations
+An ARP Ping scan of the local lab subnet established how many hosts were active without scanning their ports.
 
 The results included the IP address of the computer running Nmap. Identifying that address made it possible to distinguish the scanning computer from the other devices in the results.
 
@@ -120,8 +122,6 @@ The Internet Control Message Protocol (ICMP) carries diagnostic messages and rep
 | `-PP` | Timestamp Request | Request timing information from a device. |
 | `-PM` | Address Mask Request | Request a subnet mask using a legacy ICMP message. |
 
-### Lab observations
-
 The number of responding addresses varied across ICMP checks of the same address range. Some hosts replied to one type of request but stayed silent for others.
 
 A missing ping reply alone does not establish that a device is offline.
@@ -129,8 +129,6 @@ A missing ping reply alone does not establish that a device is offline.
 ## 6. Nmap Host Discovery Using TCP and UDP
 
 Responses to transport layer traffic can also provide evidence that a host is reachable.
-
-### TCP and the three-way handshake
 
 The Transmission Control Protocol (TCP) normally establishes a connection before transferring application data.
 
@@ -144,19 +142,13 @@ The Transmission Control Protocol (TCP) normally establishes a connection before
 
 A TCP reset (RST) can indicate that a connection attempt was rejected. That rejection can still provide evidence of reachability.
 
-### UDP
-
 The User Datagram Protocol (UDP) sends datagrams without a handshake. An application may reply directly. If no service is listening on the destination port, the operating system may return an ICMP Port Unreachable message.
-
-### Comparing discovery methods
 
 | Option | Method | What Nmap checks |
 | --- | --- | --- |
 | `-PS` | TCP SYN Ping | The response to a TCP connection request. |
 | `-PA` | TCP ACK Ping | The response to a TCP segment with the ACK flag set. |
 | `-PU` | UDP Ping | The response to a UDP datagram. |
-
-### Interpreting responses
 
 | Response | What it indicates |
 | --- | --- |
@@ -166,7 +158,9 @@ The User Datagram Protocol (UDP) sends datagrams without a handshake. An applica
 | ICMP Port Unreachable | The destination UDP port is usually closed. |
 | No reply | There is insufficient evidence to determine whether the host is reachable. |
 
-### Lab observations
+The exercises examined how user privileges affect TCP SYN Ping and TCP ACK Ping, comparing how Nmap initiates communication under privileged and unprivileged accounts.
+
+A practical exercise also covered how to specify the destination port for a particular network service when using TCP SYN Ping.
 
 Even a closed port can provide evidence that a host is reachable. In the discovery results, `Host is up` indicated that Nmap had detected signs of activity. The message alone did not establish whether a particular port was open or which service was running.
 
@@ -179,8 +173,6 @@ The Domain Name System (DNS) associates domain names with different types of rec
 | Forward DNS (A record) | `printer.company.example` | `192.0.2.20` |
 | Reverse DNS (PTR record) | `192.0.2.20` | `printer.company.example` |
 
-### DNS options in Nmap
-
 | Setting | Reverse DNS behaviour |
 | --- | --- |
 | Default | During a typical discovery scan, Nmap looks up names for hosts it considers online. |
@@ -188,8 +180,6 @@ The Domain Name System (DNS) associates domain names with different types of rec
 | `-R` | Request reverse DNS lookups for all selected addresses. |
 
 Hostnames such as `printer01`, `fileserver01` and `dc01` can suggest what a device does.
-
-### Lab observations
 
 A reverse DNS lookup can return a name even when the device does not respond during host discovery. A DNS record alone cannot confirm that a device is currently online or that it performs the role suggested by its name.
 
