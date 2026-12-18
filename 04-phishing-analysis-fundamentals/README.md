@@ -23,13 +23,6 @@ Email clients such as Thunderbird and Outlook let users manage their email. Mail
 
 ![Peter sends a message from Thunderbird. His mail server queries DNS to find Ana's mail server and delivers the message to it. Ana checks her mailbox in Outlook.](./images/email-delivery.svg)
 
-| Abbreviation | Full name | Purpose |
-| --- | --- | --- |
-| SMTP | Simple Mail Transfer Protocol | Send email from a client to a mail server and between mail servers. |
-| DNS | Domain Name System | Look up the mail server for the recipient's domain and resolve its IP address. |
-| IMAP | Internet Message Access Protocol | Synchronise email across devices. |
-| POP3 | Post Office Protocol Version 3 | Download email from a mail server to a local device. |
-
 The sender's mail server queries DNS for the recipient domain's Mail Exchange (MX) records to find out which servers accept mail for that domain.
 
 With IMAP, a message read on a phone also appears as read on a computer connected to the same mailbox. A POP3 client can be configured to delete messages from the server after downloading them, leaving other devices unable to retrieve them.
@@ -100,12 +93,6 @@ In a BEC attack, criminals can take over a legitimate business email account and
 
 ## 6. Practical Relevance
 
-| Activity | Example in an organisation |
-| --- | --- |
-| Email investigation | Analyse suspicious messages reported by employees. |
-| Impersonation detection | Compare the sender's claimed identity with the email domain and authentication results. |
-| Link analysis | Check the actual destinations of links in the HTML source. |
-| Attachment analysis | Reconstruct files for further examination in an isolated environment. |
-| Indicator collection | Record suspicious domains, email addresses, IP addresses and links. |
-| Incident response | Identify other recipients of similar messages and assess the scope of a phishing campaign. |
-| Security reporting | Document findings and refer the case for further investigation. |
+When an employee reports a suspicious email, an analyst can use Thunderbird to compare the sender's display name with the domain in the `From` address and inspect links in the HTML source. A mismatch can reveal brand impersonation even when email authentication checks pass.
+
+For messages with Base64-encoded attachments, the analyst can use CyberChef to reconstruct the files for inspection in an isolated environment.
