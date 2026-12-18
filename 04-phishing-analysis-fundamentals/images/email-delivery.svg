@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="463" viewBox="0 0 960 463" role="img" aria-labelledby="title description">
+  <title id="title">Email delivery from Peter to Ana</title>
+  <desc id="description">Peter submits a message to his mail server. A DNS lookup identifies the server that handles mail for Ana’s domain. The two servers exchange the message over SMTP. Ana retrieves it in Outlook.</desc>
+  <rect x="1" y="1" width="958" height="461" rx="20" fill="#f5f8fc"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">
+    <g transform="translate(85 0)">
+      <path d="M0 79V136" stroke="#97afc4" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="-71" y="16" width="142" height="63" rx="11" fill="#142f4b"/>
+      <text y="42" font-size="19" fill="#ffffff">Peter</text>
+      <text y="64" font-size="17" fill="#b7ddec">Thunderbird</text>
+    </g>
+    <g transform="translate(278 0)">
+      <path d="M0 79V316" stroke="#97afc4" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="-78.5" y="16" width="157" height="63" rx="11" fill="#142f4b"/>
+      <text y="42" font-size="19" fill="#ffffff">Peter’s</text>
+      <text y="64" font-size="17" fill="#b7ddec">mail server</text>
+    </g>
+    <g transform="translate(548 0)">
+      <path d="M0 79V255" stroke="#97afc4" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="-45.5" y="16" width="91" height="63" rx="11" fill="#142f4b"/>
+      <text y="54" font-size="19" fill="#ffffff">DNS</text>
+    </g>
+    <g transform="translate(665 0)">
+      <path d="M0 79V438" stroke="#97afc4" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="-64.5" y="16" width="129" height="63" rx="11" fill="#142f4b"/>
+      <text y="42" font-size="19" fill="#ffffff">Ana’s</text>
+      <text y="64" font-size="17" fill="#b7ddec">mail server</text>
+    </g>
+    <g transform="translate(877 0)">
+      <path d="M0 79V438" stroke="#97afc4" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="-67.5" y="16" width="135" height="63" rx="11" fill="#142f4b"/>
+      <text y="42" font-size="19" fill="#ffffff">Ana</text>
+      <text y="64" font-size="17" fill="#b7ddec">Outlook</text>
+    </g>
+    <g transform="translate(0 136)" font-size="17" fill="#17589c">
+      <text x="181.5" y="-12">1. Send via SMTP</text>
+      <path d="M85 0H268" fill="none" stroke="#17589c" stroke-width="3"/>
+      <path d="M278 0l-13 -7v14Z"/>
+    </g>
+    <g transform="translate(0 195)" font-size="17" fill="#17589c">
+      <text x="413" y="-30">2. Which server accepts mail</text>
+      <text x="413" y="-10">for Ana’s domain?</text>
+      <path d="M278 0H538" fill="none" stroke="#17589c" stroke-width="3"/>
+      <path d="M548 0l-13 -7v14Z"/>
+    </g>
+    <g transform="translate(0 255)" font-size="17" fill="#00685c">
+      <text x="413" y="-12">3. Mail server details</text>
+      <path d="M548 0H288" fill="none" stroke="#00685c" stroke-width="3" stroke-dasharray="7 4"/>
+      <path d="M278 0l13 -7v14Z"/>
+    </g>
+    <g transform="translate(0 316)" font-size="17" fill="#17589c">
+      <text x="471.5" y="-12">4. Deliver via SMTP</text>
+      <path d="M278 0H655" fill="none" stroke="#17589c" stroke-width="3"/>
+      <path d="M665 0l-13 -7v14Z"/>
+    </g>
+    <g transform="translate(0 377)" font-size="17" fill="#00685c">
+      <text x="771" y="-12">5. Check mailbox</text>
+      <path d="M877 0H675" fill="none" stroke="#00685c" stroke-width="3"/>
+      <path d="M665 0l13 -7v14Z"/>
+    </g>
+    <g transform="translate(0 438)" font-size="17" fill="#17589c">
+      <text x="771" y="-30">6. Retrieve via IMAP</text>
+      <text x="771" y="-10">or POP3</text>
+      <path d="M665 0H867" fill="none" stroke="#17589c" stroke-width="3" stroke-dasharray="7 4"/>
+      <path d="M877 0l-13 -7v14Z"/>
+    </g>
+  </g>
+</svg>
