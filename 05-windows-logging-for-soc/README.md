@@ -43,7 +43,7 @@ A Remote Desktop Protocol (RDP) connection can generate both network and remote 
 | Logon type | What a successful logon establishes |
 | --- | --- |
 | 3 - Network | Network access. This can occur during initial RDP authentication and does not establish desktop access on its own. |
-| 10 - RemoteInteractive | An interactive remote logon, such as a Remote Desktop session. |
+| 10&nbsp;&#8209;&nbsp;RemoteInteractive | An interactive remote logon, such as a Remote Desktop session. |
 
 One account can have several sessions. In event 4624, `New Logon` identifies the account that signed in and the `Logon ID` assigned to that session.
 
