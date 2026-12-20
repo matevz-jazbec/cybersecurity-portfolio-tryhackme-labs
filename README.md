@@ -12,6 +12,7 @@ The notes for each room cover key concepts, the tools used and practical applica
 | [Nmap Live Host Discovery](./02-nmap-live-host-discovery/) | Medium | Identifying active devices across subnets, comparing host discovery methods and assessing host reachability when standard ping requests go unanswered. |
 | [Wireshark: The Basics](./03-wireshark-the-basics/) | Easy | Analysing packet captures, applying display filters, reconstructing HTTP exchanges and extracting transferred files. |
 | [Phishing Analysis Fundamentals](./04-phishing-analysis-fundamentals/) | Easy | Analysing email headers and HTML source, detecting brand impersonation and reconstructing Base64-encoded attachments with CyberChef. |
+| [Windows Logging for SOC](./05-windows-logging-for-soc/) | Easy | Analysing logons and account changes in Event Viewer, correlating process, file and network activity using Sysmon, and reviewing PowerShell command history. |
 
 ## Notes
 
