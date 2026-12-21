@@ -13,6 +13,7 @@ The notes for each room cover key concepts, the tools used and practical applica
 | [Wireshark: The Basics](./03-wireshark-the-basics/) | Easy | Analysing packet captures, applying display filters, reconstructing HTTP exchanges and extracting transferred files. |
 | [Phishing Analysis Fundamentals](./04-phishing-analysis-fundamentals/) | Easy | Analysing email headers and HTML source, detecting brand impersonation and reconstructing Base64-encoded attachments with CyberChef. |
 | [Windows Logging for SOC](./05-windows-logging-for-soc/) | Easy | Analysing logons and account changes in Event Viewer, correlating process, file and network activity using Sysmon, and reviewing PowerShell command history. |
+| [SOC L1 Alert Triage](./06-soc-l1-alert-triage/) | Easy | Prioritising security alerts, assessing the legitimacy of detected activity, classifying alerts and documenting findings. |
 
 ## Notes
 
