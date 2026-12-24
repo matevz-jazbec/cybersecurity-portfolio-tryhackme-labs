@@ -19,4 +19,4 @@ The notes for each room cover key concepts, the tools used and practical applica
 ## Notes
 
 In accordance with TryHackMe's rules, this portfolio does not include task solutions or walkthroughs.  
-[AI](https://openai.com/codex/ "OpenAI Codex") was used to assist in preparing the documentation.
+AI was used to assist in preparing the documentation.
