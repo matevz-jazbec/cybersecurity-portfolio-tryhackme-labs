@@ -90,9 +90,3 @@ Defanging reduces the risk of accidentally opening a link when sharing suspiciou
 The message passed SPF, DKIM and DMARC checks for the sender's domain. Those checks did not establish that the sender represented the organisation named in the display name.
 
 In a BEC attack, criminals can take over a legitimate business email account and use it to trick employees into authorising fraudulent transactions.
-
-## 6. Practical Relevance
-
-When an employee reports a suspicious email, an analyst can use Thunderbird to compare the sender's display name with the domain in the `From` address and inspect links in the HTML source. A mismatch can reveal brand impersonation even when email authentication checks pass.
-
-For messages with Base64-encoded attachments, the analyst can use CyberChef to reconstruct the files for inspection in an isolated environment.

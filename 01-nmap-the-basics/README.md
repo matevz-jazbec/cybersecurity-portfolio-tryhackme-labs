@@ -49,6 +49,8 @@ Opening the lab website in Firefox confirmed that the web service was accessible
 
 A response from a closed port can still provide evidence that the host is online. Silence alone does not establish that the host is offline.
 
+An open port alone does not establish a vulnerability.
+
 ## 3. Version Detection - Extract More Information
 
 A port number suggests which service might be running. Identifying the software requires additional evidence from the service itself.
@@ -82,15 +84,3 @@ Progress messages help distinguish time spent on host discovery, DNS lookups and
 | `-oN` | Normal Output | Save a text report for manual review. |
 | `-oX` | XML Output | Save structured results for other tools to process. |
 | `-oA` | All Formats | Save normal, XML and grepable reports together. |
-
-## 6. Practical Relevance
-
-| Activity | Example in an organisation |
-| --- | --- |
-| Asset discovery | Compare responding hosts with the asset inventory and investigate discrepancies. |
-| Network security | Check whether a service intended for internal use is reachable from a network where access should be restricted. |
-| Vulnerability management | Use detected versions to identify software that needs a closer review of its patch status. |
-| Change monitoring | Compare reports from the same network location before and after a firewall change. |
-| Security reporting | Record the scope, findings and any checks that were left incomplete. |
-
-An open port alone does not establish a vulnerability. Which service is listening? Is it needed? Who should be able to reach it?

@@ -2,47 +2,69 @@
 
 # Log Analysis with SIEM
 
-*Partially completed room - Tasks 1-4 and the first question of Task 5.*
-
 ## Objective
 
-Use Splunk to investigate suspicious activity, correlate events across logs and reconstruct what happened on a computer.
+Use Splunk to investigate suspicious activity on Windows and Linux systems and in web applications, correlate events across logs and reconstruct the sequence of events.
 
 ## 1. Benefits of SIEM for Analysts
 
-A security information and event management (SIEM) system brings logs together in one place so analysts can link related events and review past activity.
+A security information and event management (SIEM) system lets analysts collect, search and correlate security events from multiple sources in one place.
 
 ## 2. Log Sources Overview
 
-Different log sources provide complementary information about a security event. Network logs show which devices communicated, while system logs can help identify the processes and user accounts involved.
+Network logs show which devices communicated. System logs record process and user account activity, while web server logs capture client requests and server responses.
 
 ## 3. Windows Logs
 
-Splunk uses Search Processing Language (SPL) to search and analyse events.
+The investigation used Splunk's Search Processing Language (SPL) to search and analyse events.
 
-| Query element | Practical use |
+| Query element | Purpose |
 | --- | --- |
 | `index` | Select the dataset to search. |
-| `ComputerName` | Limit the search to a specific computer. |
+| `ComputerName` | Filter events by computer. |
 | `EventCode=1` | Find process creation events in Sysmon logs. |
 | `EventCode=3` | Find network connection events in Sysmon logs. |
-| `SourcePort`, `DestinationPort` | Filter by source and destination ports. |
-| `OR` | Match either of two conditions. |
-| `*` | Use a wildcard to match part of a value. |
+| `SourceIp`, `DestinationIp` | Identify the source and destination IP addresses. |
+| `SourcePort`, `DestinationPort` | Identify the source and destination ports. |
+| `Image`, `ParentImage` | Identify the executable files for a process and its parent. |
+| `ProcessGuid`, `ParentProcessGuid` | Distinguish individual process instances and link them to their parents. |
+| `CommandLine`, `ParentCommandLine` | Examine the command lines used to launch a process and its parent. |
+| `Hashes` | Retrieve the executable file's hash values. |
+| `OR` | Match at least one of the conditions. |
+| `*` | Match part of a value using a wildcard. |
 | `\| table` | Display selected fields in a table. |
 
-Network connection events can reveal the destination address and the process that initiated the connection.
-
-Matching a process's `ProcessGuid` with its child's `ParentProcessGuid` makes it possible to trace a specific process chain even when several processes share the same name. The `Hashes` and `CommandLine` fields help analysts verify executable files and examine the commands used, including those that create scheduled tasks.
+The investigation identified the process responsible for a suspicious network connection and retrieved the MD5 hash of its executable. Reconstructing the process chain revealed commands to create a scheduled task.
 
 ## 4. Linux Logs
 
-Reviewing `auth.log` and sorting events chronologically with `| sort + _time` can reveal when a user account was created.
-
-## 5. Practical Relevance
-
-| Area | Practical use |
+| Log entry or query element | Purpose |
 | --- | --- |
-| Network investigation | Identify the process responsible for suspicious network traffic. |
-| Process analysis | Reconstruct the sequence in which programs and commands ran. |
-| Persistence detection | Investigate suspicious scheduled tasks and newly created user accounts. |
+| `auth.log` | Review authentication events and the use of elevated privileges. |
+| `Failed password` | Identify failed password-based login attempts. |
+| `Accepted password` | Identify successful password authentication. |
+| `sudo`, `su` | Investigate the use of privileged accounts. |
+| `useradd` | Identify account creation events. |
+| `cron` | Review scheduled jobs. |
+| `\| sort + _time` | Sort events in chronological order. |
+
+A timeline of events linked remote logins over Secure Shell (SSH) to the acquisition of administrative privileges and the creation of a new user account.
+
+A review of scheduled jobs revealed a suspicious command to connect to an external system.
+
+## 5. Web Application Logs
+
+| Query element | Purpose |
+| --- | --- |
+| `clientip` | Identify the client's source IP address. |
+| `uri_path` | Identify the requested path on the web server. |
+| `method` | Check the request method (`GET`, `POST`). |
+| `status` | Check the web server's response code. |
+| `useragent` | Identify the software the client reported using. |
+| `\|` | Pass the results to the next command. |
+| `bin _time span=5m` | Group events into five-minute intervals. |
+| `stats count by` | Count events grouped by selected fields. |
+
+Analysis of request frequency revealed a pattern consistent with automated password guessing (a brute-force attack). The logs identified the source of the requests and suggested which tool was used.
+
+Confirming whether the attack succeeded would require checking the application's login records.

@@ -160,13 +160,3 @@ The Domain Name System (DNS) associates domain names with different types of rec
 Hostnames such as `printer01`, `fileserver01` and `dc01` can suggest what a device does.
 
 A reverse DNS lookup can return a name even when the device does not respond during host discovery. A DNS record alone cannot confirm that a device is currently online or that it performs the role suggested by its name.
-
-## 8. Practical Relevance
-
-| Activity | Example in an organisation |
-| --- | --- |
-| Asset discovery | Compare responding hosts with the inventory of computers, servers and network equipment. |
-| Unauthorised device detection | Investigate devices missing from the inventory to establish who owns them and whether they are authorised. |
-| Network troubleshooting | Distinguish a host or network connectivity issue from a problem affecting a single service. |
-| Incident investigation | Identify which device was using an IP address when a security alert occurred. |
-| Network documentation | Update records of IP addresses, hostnames and network interfaces. |

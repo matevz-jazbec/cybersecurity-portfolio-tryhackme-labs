@@ -57,6 +57,8 @@ The exercises included searching for a specific text string in Packet Details an
 
 In a separate exercise, Wireshark's Export Objects - HTTP feature was used to extract a text file from the capture and inspect its contents.
 
+A packet capture can confirm that a file was transferred. Determining whether the file was saved to disk or executed requires additional evidence from the endpoint.
+
 The analysis also included checking the number of entries marked as Warning in Expert Information. These warnings warrant further investigation but do not establish that a security incident occurred.
 
 ## 4. Packet Filtering
@@ -93,16 +95,3 @@ The exercises focused on display filters. These can be entered manually or creat
 In a capture containing more than 58,000 packets, Apply as Filter created a display filter for the selected protocol. The exercise included checking both the generated filter expression and the number of packets displayed.
 
 Follow HTTP Stream reconstructed the conversation between a client and a web server. Examining the server's responses made it possible to identify and count individual entries on the web page.
-
-## 5. Practical Relevance
-
-| Activity | Example in an organisation |
-| --- | --- |
-| Incident investigation | Identify which servers a device communicated with and what data they exchanged. |
-| Suspicious traffic detection | Identify unusual connections, port usage and communication patterns. |
-| Suspicious file transfer analysis | Examine web requests, server responses and transferred files. |
-| Digital forensics | Reconstruct network communication, extract files and verify their integrity. |
-| Timeline analysis | Compare packet timestamps with log entries from other systems. |
-| Network troubleshooting | Identify problems during connection setup and data transfer. |
-
-A packet capture can confirm that a file was transferred. Determining whether the file was saved to disk or executed requires additional evidence from the endpoint.
