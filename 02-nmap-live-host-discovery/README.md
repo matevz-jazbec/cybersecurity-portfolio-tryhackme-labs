@@ -28,7 +28,7 @@ When the laptop moves to another subnet, it sends the first frame to its default
 
 In ordinary routing without network address translation (NAT), the source and destination IP addresses stay the same. The router uses new source and destination MAC addresses when it forwards the packet onto the next Ethernet network.
 
-Two experiments in a network simulator tracked which devices received an ARP request and whether the intended device replied. Sending the requests from different subnets illustrated the limits of ARP broadcast delivery across networks.
+Two simulator experiments showed that routers do not forward local ARP broadcasts to other subnets.
 
 ## 2. Understanding Hosts Discovery through TCP/IP Layer
 
@@ -38,9 +38,7 @@ Host discovery relies on protocols at different layers of the TCP/IP model.
 
 A device may respond to one type of traffic and remain silent for another. Firewall rules, operating system settings and network configuration can all affect which replies reach the sender.
 
-The simulator exercises used ICMP Echo Requests (ping) to compare communication within a subnet and across subnets.
-
-The Network Log showed the sequence of ARP and ICMP requests and replies. Repeating the ping showed how the ARP cache affected the number of packets exchanged.
+The simulator's Network Log showed how a cached ARP entry can eliminate the need for another ARP request before a subsequent ping.
 
 ## 3. Enumerating Targets
 
@@ -71,8 +69,6 @@ In each of these subnets, the first address identifies the network and the last 
 | `-sL` | List Scan | Which addresses fall within the specified scope. |
 | `-sn` | Ping Scan | Which hosts appear to be online, without scanning their ports. |
 
-The exercises involved identifying the first IP address in a subnet specified in CIDR notation and calculating the total number of IP addresses in a range spanning multiple octets.
-
 List Scan provides a preview of the IP addresses included in the selected scope.
 
 Reviewing the address list first helps keep a scan within the authorised scope.
@@ -90,9 +86,7 @@ The sender temporarily stores the IP-to-MAC mapping in its ARP cache.
 | --- | --- | --- |
 | `-PR` | ARP Ping | Check for ARP replies on the local network. |
 
-An ARP Ping scan of the local lab subnet established how many hosts were active without scanning their ports.
-
-The results included the IP address of the computer running Nmap. Identifying that address made it possible to distinguish the scanning computer from the other devices in the results.
+The results included the IP address of the computer running Nmap.
 
 The label `Unknown` next to a MAC address means Nmap could not identify the network interface vendor. That label alone gives no reason to classify the device as suspicious.
 
@@ -160,3 +154,21 @@ The Domain Name System (DNS) associates domain names with different types of rec
 Hostnames such as `printer01`, `fileserver01` and `dc01` can suggest what a device does.
 
 A reverse DNS lookup can return a name even when the device does not respond during host discovery. A DNS record alone cannot confirm that a device is currently online or that it performs the role suggested by its name.
+
+## 8. Practical Exercises
+
+### Network communication in the simulator
+
+- Compared communication within a subnet and across subnets.
+- Traced ARP requests and replies in the simulator's Network Log.
+- Checked which devices received each broadcast and which replied.
+- Followed ICMP Echo Requests and replies during a `ping` test.
+- Repeated the test to check how the ARP cache affected the number of packets exchanged.
+
+### Identifying active hosts
+
+- Identified the first IP address in a subnet specified in CIDR notation and calculated the size of an address range spanning multiple octets.
+- Used ARP Ping to count active hosts on the local lab subnet without scanning their ports.
+- Distinguished the computer running Nmap from the other hosts in the results.
+- Compared which hosts responded to different ICMP request types over the same address range.
+- Assessed host reachability using different network responses, including replies from closed ports.

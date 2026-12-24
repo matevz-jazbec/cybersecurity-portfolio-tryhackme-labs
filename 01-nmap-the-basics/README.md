@@ -36,10 +36,6 @@ A single host can run several network services. TCP and UDP use port numbers to 
 
 ![On an open TCP port, both scans receive SYN/ACK. The Connect Scan completes the handshake with ACK. The SYN Scan ends the attempt with RST.](./images/tcp-scan-comparison.svg)
 
-**Lab observation.** Both TCP scans identified the same open ports. The UDP scan took considerably longer and was stopped before it finished, so its results were incomplete.
-
-Opening the lab website in Firefox confirmed that the web service was accessible on the TCP port identified by Nmap.
-
 | State | What the result means |
 | --- | --- |
 | `open` | A service is accepting connections or datagrams on this port. |
@@ -60,7 +56,7 @@ A port number suggests which service might be running. Identifying the software 
 | `-sV` | Service Version Detection | The service, software product and version, when the response provides enough detail. |
 | `-O` | OS Detection | The likely operating system, based on patterns in network responses. |
 
-In the lab, service detection identified the web server software and its version. An operating system estimate can be less precise, sometimes covering several versions.
+An operating system estimate can be less precise, sometimes covering several versions.
 
 ## 4. Timing - How Fast Is Fast?
 
@@ -84,3 +80,19 @@ Progress messages help distinguish time spent on host discovery, DNS lookups and
 | `-oN` | Normal Output | Save a text report for manual review. |
 | `-oX` | XML Output | Save structured results for other tools to process. |
 | `-oA` | All Formats | Save normal, XML and grepable reports together. |
+
+## 6. Practical Exercises
+
+### Host discovery and port scanning
+
+- Identified active hosts on the lab network.
+- Determined which ports were open on the target computer.
+- Ran a TCP Connect scan and a TCP SYN scan.
+- Compared the results and confirmed that both scans identified the same open ports.
+- Stopped the slower UDP scan before it finished, leaving the UDP results incomplete.
+
+### Service identification and verification
+
+- Identified the services listening on open ports.
+- Used version detection to identify the web server software and its version.
+- Opened the lab website in Firefox to verify that the service was accessible on the TCP port reported by Nmap.

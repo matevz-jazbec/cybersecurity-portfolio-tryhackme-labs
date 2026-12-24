@@ -57,3 +57,27 @@ Analysts assess the detected activity in the context of the user, the device and
 The analyst's comment should record the key findings and explain the classification.
 
 Marking an alert as `Closed` does not mean the threat has been resolved. A confirmed threat may require further investigation and action by a Level 2 (L2) analyst.
+
+## 5. Practical Investigations
+
+The exercise covered three security alerts on a simulated security operations centre dashboard.
+
+### Prioritising alerts
+
+- Reviewed the available security alerts.
+- Checked each alert's severity, status and timestamp.
+- Determined which alerts to investigate first.
+- Took ownership of the selected alerts.
+
+### Analysing alerts
+
+- Assessed a possible case of data exfiltration.
+- Examined a suspicious filename with a double extension.
+- Evaluated whether a software download from GitHub was legitimate.
+- Considered the user account, network environment and file source when assessing the activity.
+
+### Classifying alerts and documenting findings
+
+- Classified alerts as true positives or false positives.
+- Assessed whether each case required escalation to a Level 2 analyst.
+- Documented the findings and the reasons for each decision.

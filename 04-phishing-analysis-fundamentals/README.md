@@ -31,7 +31,7 @@ With IMAP, a message read on a phone also appears as read on a computer connecte
 
 Email headers contain metadata about the sender, recipient, delivery route and authentication results.
 
-The analysis used Thunderbird to examine `.eml` files. View Message Source (`Ctrl + U`) displayed the complete message, including headers omitted from the standard view.
+In Thunderbird, View Message Source (`Ctrl + U`) displays the complete message, including headers omitted from the standard view.
 
 | Header field | Information available to the analyst |
 | --- | --- |
@@ -59,11 +59,7 @@ The message source was examined in the Mousepad text editor. It used Multipurpos
 | `Content-Disposition` | Identifies a message part as an attachment and may specify its filename. |
 | `Content-Transfer-Encoding` | Specifies how the data was encoded for transmission. |
 
-After the attachment's type and filename were identified, CyberChef's `From Base64` operation decoded the data.
-
-The first reconstruction was smaller than the file size recorded in the document's internal structure. Part of the Base64 text was missing from the copied data.
-
-Decoding the complete text produced a file of the expected size. The reconstructed Portable Document Format (PDF) file was saved and examined in the lab.
+The first reconstructed Portable Document Format (PDF) file was smaller than the size recorded in its internal structure. This discrepancy helped identify missing Base64 data.
 
 ## 5. Types of Phishing
 
@@ -90,3 +86,24 @@ Defanging reduces the risk of accidentally opening a link when sharing suspiciou
 The message passed SPF, DKIM and DMARC checks for the sender's domain. Those checks did not establish that the sender represented the organisation named in the display name.
 
 In a BEC attack, criminals can take over a legitimate business email account and use it to trick employees into authorising fraudulent transactions.
+
+## 6. Practical Investigations
+
+### Analysing suspicious emails
+
+- Examined `.eml` files in Mozilla Thunderbird.
+- Compared the displayed message with its HTML source.
+- Inspected the email headers, sender details and reported originating IP address.
+- Identified the organisation being impersonated.
+- Compared the sender's display name with the domain in the email address.
+- Reviewed the SPF, DKIM and DMARC authentication results.
+- Used CyberChef to defang suspicious IP addresses for safe sharing.
+
+### Reconstructing and examining an attachment
+
+- Identified the attachment type and filename in the message source.
+- Located the Base64-encoded attachment data.
+- Reconstructed the attachment using CyberChef's `From Base64` operation.
+- Compared the reconstructed file size with the size recorded in the document's internal structure.
+- Traced the discrepancy to an incomplete copy of the encoded data and repeated the decoding using the full text.
+- Verified that the reconstructed PDF matched the expected size, saved it and examined it in the lab.

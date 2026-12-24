@@ -53,13 +53,9 @@ Analysing large captures requires efficient ways to locate individual packets, t
 | Time Display Format | Adjust how timestamps appear when examining the sequence of events. |
 | Expert Information | Review warnings, errors and potential anomalies in network communication. |
 
-The exercises included searching for a specific text string in Packet Details and reading the comment attached to a selected packet. The `md5sum` command was used to calculate the MD5 hash of an exported file.
-
-In a separate exercise, Wireshark's Export Objects - HTTP feature was used to extract a text file from the capture and inspect its contents.
-
 A packet capture can confirm that a file was transferred. Determining whether the file was saved to disk or executed requires additional evidence from the endpoint.
 
-The analysis also included checking the number of entries marked as Warning in Expert Information. These warnings warrant further investigation but do not establish that a security incident occurred.
+Warnings in Expert Information warrant further investigation but do not establish that a security incident occurred.
 
 ## 4. Packet Filtering
 
@@ -92,6 +88,29 @@ The exercises focused on display filters. These can be entered manually or creat
 | Apply as Column | Add the selected field as a column to compare its values across packets. |
 | Follow Stream | Reconstruct a TCP, UDP or HTTP stream. |
 
-In a capture containing more than 58,000 packets, Apply as Filter created a display filter for the selected protocol. The exercise included checking both the generated filter expression and the number of packets displayed.
+Follow HTTP Stream displays the client's requests and the server's responses together, including the content returned by the web server.
 
-Follow HTTP Stream reconstructed the conversation between a client and a web server. Examining the server's responses made it possible to identify and count individual entries on the web page.
+## 5. Practical Exercises
+
+### Inspecting captured traffic
+
+- Reviewed capture file properties in Wireshark.
+- Examined individual packets and the fields at each protocol layer.
+- Identified source and destination addresses and ports.
+- Searched for specific text in Packet Details.
+- Inspected comments attached to individual packets.
+- Reviewed and counted entries marked as Warning in Expert Information.
+
+### Filtering traffic and reconstructing conversations
+
+- Applied display filters to isolate relevant traffic.
+- Used Apply as Filter to create a protocol filter from a selected packet field.
+- Checked the generated filter expression and the number of matching packets in a capture containing more than 58,000 packets.
+- Reconstructed a client-server exchange using Follow HTTP Stream.
+- Searched the reconstructed web page and counted matching entries.
+
+### Exporting and examining files
+
+- Exported files from the captured traffic.
+- Calculated the MD5 hash of an exported file using `md5sum`.
+- Extracted a text file using Export Objects - HTTP and inspected its contents.

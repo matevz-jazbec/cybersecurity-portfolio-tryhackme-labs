@@ -135,3 +135,36 @@ C:\Users\<username>\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\Cons
 File Explorer shows profile folders under `C:\Users`. A local account can exist without a corresponding folder.
 
 The history file opens in Notepad. Its `Created` date in File Explorer can help estimate when recording began. Individual entries contain no timestamps, output or confirmation of success.
+
+## 7. Practical Investigations
+
+### Investigating unauthorised remote access
+
+- Filtered security events in Windows Event Viewer.
+- Analysed failed and successful logons using events 4625 and 4624.
+- Identified the account used to gain access.
+- Distinguished network logons from remote interactive logons.
+- Identified the relevant session using the `Logon ID` field.
+
+### Investigating account changes
+
+- Identified a newly created user account.
+- Established which account created it.
+- Checked which privileged groups the new account joined.
+- Linked the account changes to the previously identified logon session.
+
+### Investigating malware activity
+
+- Identified a downloaded file and its source URL.
+- Examined how the process started and which child processes it launched.
+- Correlated Sysmon events using process identifiers.
+- Identified a file created in the Windows Startup folder.
+- Traced an outbound connection to a command and control server.
+- Matched DNS query results to network connections.
+
+### Reviewing PowerShell command history
+
+- Listed the available user accounts and inspected user profiles.
+- Compared the account list with the profile folders on disk.
+- Located and reviewed PowerShell history files.
+- Analysed the commands recorded in each available history file.
